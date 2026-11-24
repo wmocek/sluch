@@ -1,0 +1,43 @@
+KLOCKI RYTMICZNE – zestaw do kształcenia słuchu
+================================================
+
+Każdy klocek ma długość równą czasowi trwania: ćwierćnuta = 28 mm,
+półnuta = 56 mm, ósemka = 14 mm. Pełny takt wypełnia przegródkę
+podstawki tylko wtedy, gdy wartości się zgadzają – układanka sama
+pokazuje błąd.
+
+ILE SZTUK WYDRUKOWAĆ
+  podstawka_3-4_dwa_takty ............ 2 szt. (razem 4 takty 3/4)
+  podstawka_2-4_dwa_takty ............ 2 szt. (razem 4 takty 2/4)
+  klocek_ta_cwiercnuta ............... 10
+  klocek_ti-ti_dwie_osemki ........... 12
+  klocek_ta-a_polnuta ................ 4
+  klocek_ti-ri-ti-ri_szesnastki ...... 3
+  klocek_tim-ri_osemka_z_kropka ...... 2
+  klocek_ti_osemka ................... 3
+  klocek_pauza_cwiercnutowa .......... 3
+  klocek_pauza_osemkowa .............. 3
+To wystarcza na każde 4 takty obu utworów, z zapasem do dyktand.
+
+DRUK (Bambu Lab X1C, PLA)
+  - warstwa 0,16 mm (ładniejsze napisy), dysza 0,4
+  - bez podpór, wszystko leży płasko
+  - wypełnienie 15%, 3 ściany
+  - dwa kolory: zmiana filamentu na wysokości 5,0 mm w klockach
+    (wypukłe nuty i sylaby w kontrastowym kolorze)
+    i 6,0 mm w podstawkach (cyfry liczenia, metrum, kreski taktowe).
+    W Bambu Studio: suwak warstw → prawy klik → "Add pause"
+    albo "Change filament" (z AMS).
+  - podstawka 3/4 ma 189 × 44 mm, 2/4 ma 133 × 44 mm.
+
+ZABAWY
+1. Ułóż z nut: wybierz 2 takty z zeszytu, ułóż je z klocków,
+   wystukaj mówiąc sylaby, porównaj ze stroną do ćwiczeń.
+2. Dyktando rytmiczne: rodzic wystukuje lub gra 2 takty
+   (albo strona – tryb "Słuchaj"), dziecko układa to, co słyszało.
+3. Zamiana ról: dziecko układa własny rytm, rodzic go wystukuje,
+   dziecko sprawdza, czy rodzic się nie pomylił.
+4. Liczenie: cyfry "1 i 2 i 3 i" z przodu podstawki stoją dokładnie
+   pod miejscem, gdzie wypada każde uderzenie – można wodzić palcem.
+5. Wyścig: ile różnych sposobów wypełnienia jednego taktu 3/4
+   da się ułożyć w minutę?

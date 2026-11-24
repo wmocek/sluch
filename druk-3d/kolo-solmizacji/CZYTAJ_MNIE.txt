@@ -1,0 +1,37 @@
+KOŁO SOLMIZACJI – zabawka do nazywania dźwięków
+================================================
+
+Jak działa: kręcisz żółtą gałką, w okienku na pięciolinii pojawia się
+nuta (od sol pod pięciolinią do mi w górnym polu, plus fa♯ i re♯
+z Haydna – 15 nut, w pomieszanej kolejności). Dziecko mówi jej nazwę,
+potem odwraca koło W BOK (jak kartkę w książce) i w okienku
+"sprawdź" na spodzie widzi odpowiedź.
+
+CZĘŚCI (po 1 szt., wszystko płasko, bez podpór)
+  kolo_1_podstawa ........... Ø152 mm, z bolcem i ścianką
+  kolo_2_tarcza_z_galka ..... Ø142 mm, gałka do góry
+  kolo_3_pokrywa ............ Ø152 mm, z pięciolinią i kluczem
+
+DRUK (Bambu Lab X1C, PLA, dysza 0,4, warstwa 0,2 mm, 15% wypełnienia)
+  Kolory (Bambu Studio: suwak warstw → prawy klik → zmiana filamentu):
+  - tarcza: pierwsze 0,6 mm w kolorze CIEMNYM, potem JASNY do 3,0 mm,
+    od 3,0 mm znów CIEMNY. Wtedy ciemne nuty stoją na jasnym tle,
+    a wklęsłe sylaby na spodzie są jasne na ciemnym.
+  - pokrywa: kolor główny do 2,4 mm, od 2,4 mm BIAŁY
+    (pięciolinia, klucz i napisy).
+  - podstawa: jeden kolor.
+  Jednokolorowo też działa – wypukłe nuty i wklęsłe sylaby są
+  czytelne, tylko mniej kontrastowe.
+
+SKŁADANIE
+  1. Nałóż tarczę na bolec podstawy (gałką do góry).
+  2. Połóż pokrywę: gałka przechodzi przez środek, 4 kołeczki
+     na ściance wchodzą w 4 otwory pokrywy.
+  3. Kropla kleju (cyjanoakryl) na każdy kołeczek. Gotowe.
+  Sprawdź przed klejeniem, czy tarcza kręci się lekko.
+
+ZABAWY
+  - Na czas: 10 obrotów, ile poprawnych nazw w 30 sekund?
+  - Zaśpiewaj: nazwij nutę i zaśpiewaj ją (sprawdzisz na pianinie
+    albo stuknięciem w nutę na stronie do ćwiczeń).
+  - Rodzic kręci, dziecko nazywa – potem zamiana.
