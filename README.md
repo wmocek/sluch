@@ -12,8 +12,8 @@ na telefonie, tablecie i komputerze. Nie wymaga instalacji ani konta.
 |---|---|
 | **Słuchaj** | Gra melodię i podświetla nuty. Pod nutami są nazwy (do re mi) i sylaby rytmu (ta, ti, ta–a). Do tego nagrania z lekcji ze zmianą prędkości. |
 | **Stukaj** | Odlicza takt, potem dziecko stuka rytm albo puls. Każda nuta zmienia kolor według trafienia, na koniec są gwiazdki i wskazówka. |
-| **Nazywaj** | Miga zaznaczona nuta, dziecko wybiera jej nazwę. Błędne nuty wracają po chwili. Liczony jest też czas odpowiedzi. |
-| **Razem** | Dziecko mówi nazwy w rytmie i stuka puls. Podpowiedzi można stopniowo chować. |
+| **Nazywaj** | Miga zaznaczona nuta, dziecko wybiera jej nazwę albo mówi ją na głos („sol”, „mi”…), bo strona rozpoznaje mowę. Błędne nuty wracają po chwili. Liczony jest też czas odpowiedzi. |
+| **Razem** | Dziecko śpiewa nazwy w rytmie i stuka puls. Z włączonym mikrofonem strona sprawdza wysokość każdej zaśpiewanej nuty i koloruje ją na zielono, żółto albo czerwono. Podpowiedzi można stopniowo chować. |
 
 Dodatkowo: wybór fragmentu (po 4 takty), regulacja tempa, metronom brzmiący jak
 stuknięcie palcem i plan ćwiczeń na 10 minut dziennie. Postęp (gwiazdki) zapisuje
@@ -22,6 +22,12 @@ się lokalnie w przeglądarce.
 Utwory:
 1. Melodia ludowa, 3/4
 2. J. Haydn, Andante z Symfonii nr 94 „Z uderzeniem w kotły” (fragment), 2/4
+
+### Mikrofon
+
+- **Sprawdzanie śpiewu (Razem):** rozpoznawanie wysokości dźwięku (algorytm YIN) działa w całości w przeglądarce, nic nie jest wysyłane ani nagrywane. Oktawa nie ma znaczenia. Liczy się nazwa dźwięku, a tolerancja wynosi mniej więcej ćwierć tonu. Melodia wyłącza się wtedy automatycznie, chyba że dziecko ma słuchawki.
+- **Odpowiadanie głosem (Nazywaj):** korzysta z rozpoznawania mowy wbudowanego w przeglądarkę (Chrome, Edge, Safari). Chrome przesyła przy tym dźwięk do usługi rozpoznawania Google. W Firefoksie ta opcja jest niedostępna.
+- Mikrofon wymaga strony otwartej przez https, więc GitHub Pages działa. Przy pierwszym użyciu przeglądarka zapyta o zgodę.
 
 ## Publikacja na GitHub Pages
 

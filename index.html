@@ -117,6 +117,9 @@ select{appearance:none;-webkit-appearance:none;min-height:36px;border-radius:10p
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .qstat{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .qstat b{display:block;color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.03em}
+.mic{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.heard{font-size:44px;font-weight:700;color:var(--blue);letter-spacing:-.035em;min-width:3ch;line-height:1}
+.mhint{font-size:14px;color:var(--mut);max-width:60ch}
 .msg{min-height:30px;font-size:19px;font-weight:600;margin-top:8px}
 audio{width:100%;max-width:520px;margin-top:4px}
 .sub{font-size:12px;font-weight:600;color:var(--mut);margin:26px 0 6px}
@@ -218,6 +221,7 @@ footer a{color:inherit}
    <button class="go" id="nameGo">▶ Start</button>
    <select id="nOrder" aria-label="Kolejność"><option value="seq">Po kolei</option><option value="rnd">Na wyrywki</option></select>
   </div>
+  <div class="row"><label class="opt" id="nVoiceWrap"><input type="checkbox" id="nVoice"> Odpowiadaj głosem</label><span class="mhint" id="nHeard"></span></div>
   <div class="qstat"><span>Zostało<b id="qLeft">–</b></span><span>Za 1. razem<b id="qOk">–</b></span><span>Średni czas<b id="qTime">–</b></span></div>
   <div class="msg" id="qMsg"></div>
   <div class="keys" id="keys"></div>
@@ -226,7 +230,7 @@ footer a{color:inherit}
 
  <section class="card panel" id="p-both" hidden>
   <h2>Wszystko razem.</h2>
-  <p class="hint">Mów na głos nazwy dźwięków dokładnie w rytmie nut, a ręką stukaj puls. Gdy idzie dobrze, chowaj podpowiedzi: najpierw zostaw tylko pierwszą nazwę w takcie, potem żadnej.</p>
+  <p class="hint">Śpiewaj na głos nazwy dźwięków dokładnie w rytmie nut, a ręką stukaj puls. Z włączonym mikrofonem strona sprawdzi wysokość każdej zaśpiewanej nuty. Gdy idzie dobrze, chowaj podpowiedzi: najpierw zostaw tylko pierwszą nazwę w takcie, potem żadnej.</p>
   <div class="row">
    <button class="go" id="bothGo">▶ Start</button>
    <select id="bHelp" aria-label="Podpowiedzi"><option value="all">Wszystkie nazwy</option><option value="first">1. nazwa w takcie</option><option value="none">Bez nazw</option></select>
@@ -235,8 +239,10 @@ footer a{color:inherit}
   <div class="row">
    <label class="opt"><input type="checkbox" id="bMel" checked> Z melodią</label>
    <label class="opt"><input type="checkbox" id="bMet"> Metronom</label>
+   <label class="opt"><input type="checkbox" id="bMic"> Mikrofon: sprawdzaj śpiew</label>
   </div>
-  <button class="pad" id="padB">Stuk<small>i mów nazwy na głos</small></button>
+  <div class="mic" id="bMicBox" hidden><span class="lbl" style="margin:0">Słyszę</span><span class="heard" id="bHeard">–</span><span class="mhint" id="bMicMsg">Śpiewaj nazwy na wysokości nut, w dowolnej oktawie. Melodię wyłączyłem, żeby mikrofon słyszał tylko ciebie (w słuchawkach możesz ją włączyć).</span></div>
+  <button class="pad" id="padB">Stuk<small>i śpiewaj nazwy na głos</small></button>
   <div id="bRes"></div>
  </section>
 </main>
@@ -450,7 +456,7 @@ function startRun(o){
   exp.forEach((e,k)=>{const g=Math.min(k>0?e.t-exp[k-1].t:9,k<exp.length-1?exp[k+1].t-e.t:9);e.win=Math.max(Math.min(.5*g,.45),pf);e.okT=okT;e.pf=pf});
  }
  clearMarks();
- run={o,t0,bs,ci,events,exp,taps:[],extra:0,end:t0+t*bs,cur:-1,bpb:p.bpb};
+ run={o,t0,bs,ci,events,exp,taps:[],extra:0,end:t0+t*bs,cur:-1,bpb:p.bpb,sing:{}};
  pin(true,o.kind==='tap'?$('padT'):o.kind==='both'?$('padB'):null);
  busy=true;setGoLabels();
  raf=requestAnimationFrame(loop);
@@ -468,6 +474,10 @@ function loop(){
   if(ci>=0){const e=r.events[ci];if(r.o.follow){cls(e.i,'hl',true);reveal(e.i)}
    if(r.o.kind==='listen'){$('nowN').textContent=nm(e.n,true);$('nowR').textContent=e.n.syl}}
  }
+ if(r.o.mic&&mic&&(r.fr=(r.fr||0)+1)%2===0){
+  const m=readPitch();$('bHeard').textContent=m==null?'–':pcName(m);
+  if(m!=null&&ci>=0){const e=r.events[ci];if(!e.n.rest&&(rel-e.t)/e.d>.15)(r.sing[ci]=r.sing[ci]||[]).push(pcErr(m,e.n.midi))}
+ }
  if(ctx.currentTime>r.end+.35){finishRun();return}
  raf=requestAnimationFrame(loop);
 }
@@ -475,7 +485,7 @@ function stopAll(){
  cancelAnimationFrame(raf);
  if(master)try{master.disconnect()}catch(e){}master=null;
  if(run&&run.cur>=0)cls(run.events[run.cur].i,'hl',false);
- run=null;quiz=null;busy=false;$('count').textContent='';setGoLabels();document.body.classList.remove('pinned');
+ stopVoice();run=null;quiz=null;busy=false;$('count').textContent='';setGoLabels();document.body.classList.remove('pinned');
 }
 function tapNow(pad){
  pad.classList.add('flash');setTimeout(()=>pad.classList.remove('flash'),90);
@@ -496,7 +506,15 @@ function finishRun(){
  const ex=r.exp;let g=0,o=0,b=0,m=0;const errs=[];
  ex.forEach(e=>{if(!e.hit){m++;if(e.i!=null)cls(e.i,'r-bad',true)}else{errs.push(e.err);if(e.q==='good')g++;else if(e.q==='ok')o++;else b++}});
  const N=ex.length;const sc=Math.max(0,(g+.6*o)/N-.04*r.extra);
- const st=sc>=.9?3:sc>=.72?2:sc>=.45?1:0;
+ const tapUsed=r.taps.length>0;let ss=null,singHtml='';
+ if(r.o.mic){let sg=0,so=0,sb=0,sn=0;
+  r.events.forEach((e,k)=>{if(e.n.rest)return;sn++;const a=r.sing[k]||[];['r-good','r-ok','r-bad'].forEach(c=>cls(e.i,c,false));
+   let q='bad';if(a.length>=3){const v=a.map(Math.abs).sort((x,y)=>x-y);const med=v[v.length>>1];q=med<=.5?'good':med<=.75?'ok':'bad'}
+   if(q==='good')sg++;else if(q==='ok')so++;else sb++;cls(e.i,'r-'+q,true)});
+  ss=sn?(sg+.5*so)/sn:0;r.singBad=sb;
+  singHtml=`<p><b>Śpiew: ${Math.round(ss*100)}%</b> · czysto ${sg}, prawie ${so}, obok lub za cicho ${sb}. Kolory nut pokazują teraz śpiew.</p>`}
+ const tot=ss==null?sc:(tapUsed?(sc+ss)/2:ss);
+ const st=tot>=.9&&!r.singBad?3:tot>=.72?2:tot>=.45?1:0;
  const mean=errs.length?errs.reduce((a,c)=>a+c,0)/errs.length:0;
  let tip='';
  if(st===3)tip=`Świetnie! Spróbuj szybciej: +6 (tempo ${bpm+6})${r.o.mel?' albo wyłącz melodię':''}.`;
@@ -504,15 +522,18 @@ function finishRun(){
  else if(mean<-.04)tip='Zwykle stukasz trochę za wcześnie — poczekaj na puls.';
  else if(mean>.06)tip='Zwykle stukasz trochę za późno — patrz o jedną nutę do przodu.';
  else tip='Dobrze! Powtórz jeszcze raz — za każdym razem będzie pewniej.';
+ if(ss!=null&&r.singBad&&ss>=.85)tip='Prawie idealnie! Czerwoną nutę dotknij w trybie „Słuchaj”, posłuchaj i zaśpiewaj kilka razy.';
+ else if(ss!=null&&ss<.6)tip='Śpiewaj głośniej i wyraźniej, bliżej mikrofonu. Zwolnij tempo i spróbuj krótszego fragmentu.';
+ else if(ss!=null&&ss<.85)tip='Czerwone nuty dotknij w trybie „Słuchaj”, posłuchaj i zaśpiewaj je kilka razy osobno.';
  const key=`${S.piece}:${r.o.kind}:${range[0]}-${range[1]}`;
  if(st>store.get(key,0))store.set(key,st);
  const box=r.o.kind==='tap'?$('tRes'):$('bRes');
  box.innerHTML=`<div class="result"><div class="stars" aria-label="${st} z 3 gwiazdek">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
-  <p><b>${Math.round(sc*100)}%</b> · tempo ${bpm}</p>
+  ${singHtml}${tapUsed||!r.o.mic?`<p><b>Stukanie: ${Math.round(sc*100)}%</b> · tempo ${bpm}</p>
   <div class="legend"><span><i style="background:var(--good)"></i>w punkt: ${g}</span><span><i style="background:var(--ok)"></i>prawie: ${o}</span><span><i style="background:var(--bad)"></i>obok lub pominięte: ${b+m}</span>${r.extra?`<span>za dużo stuknięć: ${r.extra}</span>`:''}</div>
-  <svg class="tl" id="tl" role="img" aria-label="Oś czasu: kółka to nuty, kreski to twoje stuknięcia"></svg>
+  <svg class="tl" id="tl" role="img" aria-label="Oś czasu: kółka to nuty, kreski to twoje stuknięcia"></svg>`:''}
   <p>${tip}</p></div>`;
- drawTl($('tl'),r);renderChips();renderProg();
+ if($('tl'))drawTl($('tl'),r);renderChips();renderProg();
 }
 function drawTl(svg,r){
  const W=svg.clientWidth||600,H=64,ex=r.exp;const last=(r.end-r.t0);const x=t=>14+(W-28)*t/last;
@@ -535,6 +556,7 @@ function startQuiz(){
  if($('nOrder').value==='rnd')for(let k=items.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[items[k],items[j]]=[items[j],items[k]]}
  quiz={queue:items,total:items.length,missed:new Set(),first:0,done:0,times:[],cur:-1,t:0,lock:false};
  busy=true;setGoLabels();$('nRes').innerHTML='';$('qMsg').textContent='';pin(true,$('keys'));nextQ();
+ if($('nVoice').checked)startVoice();
 }
 function nextQ(){
  const q=quiz;if(!q)return;
@@ -577,6 +599,68 @@ function finishQuiz(){
   <p>${st===3?'Super! Teraz spróbuj „na wyrywki” albo dłuższego fragmentu.':avg>=2.5&&acc>=.95?'Bez błędów! Teraz szybciej — cel: poniżej 2,5 s na nutę.':'Powtórz ten fragment — czerwone nuty wróciły i już je znasz.'}</p></div>`;
  renderChips();renderProg();
 }
+
+// ---------- microphone: pitch of singing ----------
+let mic=null,prevRaf=0;
+async function openMic(){
+ if(mic)return mic;ac();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nomic');
+ const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
+ const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=2048;src.connect(an);
+ mic={stream,an,buf:new Float32Array(an.fftSize)};return mic;
+}
+function closeMic(){if(mic){mic.stream.getTracks().forEach(t=>t.stop());mic=null}}
+function micError(e){return e&&e.name==='NotAllowedError'?'Przeglądarka nie dała dostępu do mikrofonu. Zezwól na mikrofon w ustawieniach strony (ikonka obok adresu) i spróbuj jeszcze raz.':'Mikrofon nie jest tu dostępny. Otwórz stronę wmocek.github.io/sluch w Chrome lub Safari (w podglądzie Claude mikrofon jest zablokowany).'}
+function micPreview(){cancelAnimationFrame(prevRaf);let f=0;const tick=()=>{if(!mic||!$('bMic').checked)return;if(!run&&(f++%3===0)){const m=readPitch();$('bHeard').textContent=m==null?'–':pcName(m)}prevRaf=requestAnimationFrame(tick)};tick()}
+function readPitch(){ // YIN on a 2x-decimated frame
+ const b=mic.buf;mic.an.getFloatTimeDomainData(b);
+ const sr=ctx.sampleRate/2,n=b.length>>1,x=new Float32Array(n);let rms=0;
+ for(let i=0;i<n;i++){x[i]=(b[2*i]+b[2*i+1])/2;rms+=x[i]*x[i]}
+ if(Math.sqrt(rms/n)<.01)return null;
+ const minL=Math.floor(sr/1000),maxL=Math.min(Math.floor(sr/75),(n>>1)-2),W=n-maxL-1;
+ const d=new Float32Array(maxL+2),c=new Float32Array(maxL+2);let acc=0,best=-1;
+ for(let L=1;L<=maxL+1;L++){let s=0;for(let i=0;i<W;i++){const v=x[i]-x[i+L];s+=v*v}d[L]=s;acc+=s;c[L]=s*L/(acc||1)}
+ for(let L=minL;L<=maxL;L++){if(c[L]<.15){while(L<maxL&&c[L+1]<c[L])L++;best=L;break}}
+ if(best<1)return null;
+ const a0=c[best-1],a1=c[best],a2=c[best+1],den=a0-2*a1+a2,sh=den?(a0-a2)/(2*den):0;
+ const f=sr/(best+sh);if(!(f>=75&&f<=1100))return null;
+ return 69+12*Math.log2(f/440);
+}
+function pcErr(m,t){let d=((m-t)%12+12)%12;if(d>6)d-=12;return d}
+function pcName(m){return (S.naming==='sol'?SOL:LET)[((Math.round(m)%12)+12)%12]}
+
+// ---------- speech: answer names by voice ----------
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recOn=false;
+const WORDS={sol:{0:['do','dou','doo','dó','dom'],2:['re','ree','rej','rei','reh'],3:['ri','rii','dis'],4:['mi','mii','mie','me','mee','my'],5:['fa','faa','fah','far','fał'],6:['fi','fii','fis'],7:['sol','sól','soul','soll','sool','sou','sal','sole'],9:['la','laa','lah','lal'],11:['si','sii','się','see','sea','ci','sy','szi','sí']},
+ let:{0:['c','ce','cee','tse','ze'],2:['d','de','dee'],3:['dis','dyś','dys','diss'],4:['e','ee','eh'],5:['f','ef','eff'],6:['fis','fiś','fiss','fish'],7:['g','gie','gje','gi'],9:['a','aa'],11:['h','ha','cha','hah']}};
+function wordToPc(w,prev){
+ w=w.toLowerCase().replace(/[.,!?;:"„”]/g,'');
+ if((w==='krzyżyk'||w==='krzyżykiem')&&prev){const p=wordToPc(prev);if(p===2)return 3;if(p===5)return 6}
+ for(const [pc,arr] of Object.entries(WORDS[S.naming]))if(arr.includes(w))return +pc;
+ return null;
+}
+function startVoice(){
+ if(!SR||recOn)return;
+ rec=new SR();rec.lang='pl-PL';rec.continuous=true;rec.interimResults=true;
+ const used={};
+ rec.onresult=e=>{
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const res=e.results[i],ws=res[0].transcript.trim().split(/\s+/).filter(Boolean);
+   $('nHeard').textContent='Słyszę: „'+res[0].transcript.trim()+'”';
+   for(let j=used[i]||0;j<ws.length;j++){
+    const pc=wordToPc(ws[j],ws[j-1]);
+    if(pc==null){if(res.isFinal||j<ws.length-1)used[i]=j+1;continue}
+    used[i]=j+1;
+    if(quiz&&!quiz.lock&&quiz.cur>=0){answer(pc,document.querySelector(`.key[data-pc="${pc}"]`)||document.createElement('button'))}
+   }
+  }
+ };
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){recOn=false;$('nVoice').checked=false;$('nHeard').textContent=micError({name:'NotAllowedError'})}};
+ rec.onend=()=>{if(recOn&&quiz){try{rec.start()}catch(err){}}else recOn=false};
+ recOn=true;try{rec.start()}catch(err){}
+}
+function stopVoice(){if(!recOn&&!rec)return;recOn=false;if(rec)try{rec.stop()}catch(e){}rec=null}
 
 // ---------- UI ----------
 function setGoLabels(){
@@ -631,8 +715,17 @@ $('playBtn').onclick=()=>{if(run&&run.o.kind==='listen'){stopAll();return}
  startRun({kind:'listen',mel:true,met:$('lMet').checked,rep:$('lRep').checked,follow:true,tap:false})};
 $('tapGo').onclick=()=>{if(run&&run.o.kind==='tap'){stopAll();return}$('tRes').innerHTML='';
  startRun({kind:'tap',mel:$('tMel').checked,met:$('tMet').checked,rep:false,follow:$('tFol').checked,tap:true,target:$('tTarget').value})};
-$('bothGo').onclick=()=>{if(run&&run.o.kind==='both'){stopAll();return}$('bRes').innerHTML='';
- startRun({kind:'both',mel:$('bMel').checked,met:$('bMet').checked,rep:false,follow:true,tap:true,target:$('bTarget').value})};
+$('bothGo').onclick=async()=>{if(run&&run.o.kind==='both'){stopAll();return}$('bRes').innerHTML='';
+ let useMic=$('bMic').checked;
+ if(useMic){try{await openMic()}catch(e){useMic=false;$('bMic').checked=false;$('bMicBox').hidden=false;$('bHeard').textContent='';$('bMicMsg').textContent=micError(e);return}}
+ startRun({kind:'both',mel:$('bMel').checked,met:$('bMet').checked,rep:false,follow:true,tap:true,target:$('bTarget').value,mic:useMic})};
+$('bMic').onchange=async()=>{const on=$('bMic').checked;$('bMicBox').hidden=!on&&!$('bMicMsg').dataset.err;
+ if(on){$('bMel').checked=false;$('bMicBox').hidden=false;$('bHeard').textContent='–';
+  try{await openMic();$('bMicMsg').textContent='Śpiewaj nazwy na wysokości nut, w dowolnej oktawie. Melodię wyłączyłem, żeby mikrofon słyszał tylko ciebie (w słuchawkach możesz ją włączyć).';micPreview()}
+  catch(e){$('bMic').checked=false;$('bHeard').textContent='';$('bMicMsg').textContent=micError(e)}}
+ else{closeMic();$('bMicBox').hidden=true}};
+if(!SR){$('nVoice').disabled=true;$('nHeard').textContent='Odpowiadanie głosem działa w Chrome, Edge i Safari.'}
+$('nVoice').onchange=()=>{if($('nVoice').checked){$('nHeard').textContent='Mów nazwę migającej nuty, np. „sol”. Przy pierwszym razie przeglądarka zapyta o mikrofon.';if(quiz)startVoice()}else{stopVoice();$('nHeard').textContent=''}};
 $('nameGo').onclick=()=>{if(quiz){stopAll();clearMarks();markRange();return}startQuiz()};
 ['padT','padB'].forEach(id=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();if(!ctx)ac();tapNow($(id))}));
 $('keys').addEventListener('click',e=>{const b=e.target.closest('.key');if(b)answer(+b.dataset.pc,b)});
