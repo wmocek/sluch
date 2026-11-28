@@ -146,6 +146,47 @@ footer a{color:inherit}
 [hidden]{display:none!important}
 @media(max-width:760px){.settings{grid-template-columns:minmax(0,1fr)}.settings>div+div{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wrap{padding:0 14px}.brand{font-size:15px}.seg button{padding:0 10px}.modes .seg button{padding:0 12px;font-size:14px}.hero{padding:36px 0 24px}.paper{border-radius:22px;padding:16px 6px 6px}.panel{border-radius:22px}.now .n{font-size:46px}.pad{min-height:140px}}
+
+/* feedback */
+.fb{padding:20px 0 70px}
+.fb h2{font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.035em;margin:0 0 10px;font-weight:700;text-align:center;text-wrap:balance}
+.fb .lead{text-align:center;color:var(--mut);font-size:19px;max-width:34em;margin:0 auto 30px}
+.fbgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.fbform{padding:28px clamp(18px,3.4vw,34px)}
+.q{margin:0 0 22px}
+.q>.lbl{font-size:13px;margin-bottom:10px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{min-height:40px;padding:0 16px;border-radius:999px;background:var(--fill);font-size:15px;font-weight:500;transition:background .15s,color .15s}
+.pick button[aria-pressed=true]{background:var(--blue);color:#fff}
+.rate button{white-space:nowrap}
+.fbstate a,.fbstate .link{color:var(--blue);font:inherit;min-height:0;padding:0;text-decoration:underline}
+textarea,.fbform input[type=text],.fbform input[type=email]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical;line-height:1.45}
+textarea:focus,.fbform input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ctx{font-size:14px;color:var(--mut);margin:4px 0 18px}
+.ctx summary{cursor:pointer;color:var(--blue);display:inline}
+.ctx pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.send{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.send .go{margin:0}
+.fbnote{font-size:13px;color:var(--mut)}
+.fbstate{margin-top:14px;font-size:16px}
+.fbstate.ok{color:var(--good);font-weight:600}
+.fbstate.err{color:var(--bad)}
+.thanks{text-align:center;padding:40px 10px}
+.thanks b{display:block;font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
+.author{padding:26px 24px;text-align:center}
+.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(145deg,#0071e3,#34aadc);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.author h3{margin:0;font-size:22px;letter-spacing:-.03em}
+.author .role{color:var(--mut);font-size:15px;margin:4px 0 14px}
+.author p{font-size:15px;margin:0 0 16px;text-align:left}
+.contact{display:grid;gap:8px;text-align:left}
+.contact a,.contact span{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:14px;background:var(--fill);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.contact a:hover{background:color-mix(in srgb,var(--fill) 70%,var(--blue))}
+.contact i{font-style:normal;color:var(--mut);font-size:13px;font-weight:400;margin-left:auto;white-space:nowrap}
+.copy{min-height:32px;padding:0 10px;border-radius:999px;background:var(--card);font-size:13px;font-weight:500;margin-left:auto}
+.fbcta{display:inline-flex;margin-top:18px;font-size:17px;font-weight:500;color:var(--blue)}
+@media(max-width:760px){.fbgrid{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -155,6 +196,7 @@ footer a{color:inherit}
 <header class="hero wrap">
  <h1>Stukaj rytm.<br><span>Nazywaj dźwięki.</span></h1>
  <p>Dwa utwory z lekcji: nuty, nagrania i ćwiczenia, które same sprawdzają, czy idzie dobrze.</p>
+ <a class="fbcta fb-link" href="#uwagi">Masz uwagę? Napisz, czytam każdą ›</a>
 </header>
 
 <main class="wrap">
@@ -263,8 +305,47 @@ footer a{color:inherit}
  </div>
 </section>
 
+<section class="fb" id="uwagi">
+ <div class="wrap">
+  <h2>Co poprawić?<br>Napisz, czytam każdą uwagę.</h2>
+  <p class="lead">Tę stronę ciągle ulepszam: dodaję utwory, poprawiam ćwiczenia i to, jak mikrofon słyszy śpiew. Każda uwaga, nawet jedno zdanie, naprawdę pomaga.</p>
+  <div class="fbgrid">
+   <form class="card fbform" id="fbForm" novalidate>
+    <div class="q"><span class="lbl">Jak się ćwiczy?</span>
+     <div class="pick rate" data-k="ocena"><button type="button">Świetnie</button><button type="button">Dobrze</button><button type="button">Tak sobie</button><button type="button">Słabo</button></div></div>
+    <div class="q"><span class="lbl">Kim jesteś?</span>
+     <div class="pick" data-k="kto"><button type="button">Uczeń</button><button type="button">Rodzic</button><button type="button">Nauczyciel</button><button type="button">Ktoś inny</button></div></div>
+    <div class="q"><span class="lbl">Czego dotyczy uwaga? (możesz wybrać kilka)</span>
+     <div class="pick" data-k="temat" data-multi="1"><button type="button">Błąd w nutach</button><button type="button">Za trudne</button><button type="button">Za łatwe</button><button type="button">Mikrofon i głos</button><button type="button">Stukanie i metronom</button><button type="button">Dodaj utwór</button><button type="button">Wygląd</button><button type="button">Mam pomysł</button></div></div>
+    <div class="q"><label class="lbl" for="fbMsg">Twoja uwaga</label>
+     <textarea id="fbMsg" maxlength="4000" placeholder="Co działa dobrze, co przeszkadza, czego brakuje? Pisz śmiało, nawet krótko."></textarea></div>
+    <div class="q two">
+     <div><label class="lbl" for="fbName">Imię (nieobowiązkowe)</label><input type="text" id="fbName" autocomplete="given-name" maxlength="80"></div>
+     <div><label class="lbl" for="fbMail">E-mail, jeśli chcesz odpowiedź</label><input type="email" id="fbMail" autocomplete="email" maxlength="120" placeholder="nieobowiązkowe"></div>
+    </div>
+    <input type="text" id="fbHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="ctx"><label class="opt" style="margin:0"><input type="checkbox" id="fbCtx" checked> Dołącz informacje o ćwiczeniu</label>
+     <details><summary>Co zostanie dołączone?</summary><pre id="fbCtxPre"></pre></details></div>
+    <div class="send"><button type="submit" class="go" id="fbSend">Wyślij uwagę</button><span class="fbnote">Trafi prosto do autora. Bez logowania.</span></div>
+    <div class="fbstate" id="fbState" role="status"></div>
+   </form>
+   <aside class="card author">
+    <div class="avatar" aria-hidden="true">WM</div>
+    <h3>Wojciech Mocek</h3>
+    <div class="role">Autor strony · matematyk i nauczyciel</div>
+    <p>Zrobiłem tę stronę, żeby ćwiczenie kształcenia słuchu w domu było krótkie, proste i dawało od razu znać, co wyszło. Uczę matematyki online od około 10 lat, po polsku i po angielsku. Chętnie odpowiem na pytania i propozycje.</p>
+    <div class="contact">
+     <span><a href="mailto:mocek.w@gmail.com?subject=Kszta%C5%82cenie%20s%C5%82uchu%20%E2%80%93%20uwaga" style="padding:0;min-height:0;background:none">mocek.w@gmail.com</a><button type="button" class="copy" id="copyMail">Kopiuj</button></span>
+     <a href="https://www.linkedin.com/in/wmocek" rel="noopener" target="_blank">linkedin.com/in/wmocek<i>LinkedIn</i></a>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
 <footer><div class="wrap">
  <p>Dla rodzica: tempo „jak w nagraniu” to tempo z lekcji (ok. 64 i 44 ćwierćnut na minutę). Nazwy domyślnie w solmizacji (do = c, si = h, re♯ = dis, fa♯ = fis). Gwiazdki zapisują się tylko w tej przeglądarce. Jeśli stuknięcia wychodzą stale „za późno”, wyłącz słuchawki Bluetooth — mają opóźnienie.</p>
+ <p>Autor: Wojciech Mocek · <a href="#uwagi" class="fb-link">zgłoś uwagę</a> · <a href="mailto:mocek.w@gmail.com">mocek.w@gmail.com</a> · <a href="https://www.linkedin.com/in/wmocek">LinkedIn</a></p>
  <p>Utwory: melodia ludowa; J. Haydn, Andante z Symfonii nr 94 „Z uderzeniem w kotły” (fragment). Zapis nutowy: <a href="https://github.com/paulrosen/abcjs">abcjs</a> (licencja MIT).</p>
 </div></footer>
 
@@ -532,7 +613,7 @@ function finishRun(){
   ${singHtml}${tapUsed||!r.o.mic?`<p><b>Stukanie: ${Math.round(sc*100)}%</b> · tempo ${bpm}</p>
   <div class="legend"><span><i style="background:var(--good)"></i>w punkt: ${g}</span><span><i style="background:var(--ok)"></i>prawie: ${o}</span><span><i style="background:var(--bad)"></i>obok lub pominięte: ${b+m}</span>${r.extra?`<span>za dużo stuknięć: ${r.extra}</span>`:''}</div>
   <svg class="tl" id="tl" role="img" aria-label="Oś czasu: kółka to nuty, kreski to twoje stuknięcia"></svg>`:''}
-  <p>${tip}</p></div>`;
+  <p>${tip}</p><button type="button" class="link fb-link" data-topic="${r.o.mic?'Mikrofon i głos':'Stukanie i metronom'}">Coś się nie zgadza? Daj znać ›</button></div>`;
  if($('tl'))drawTl($('tl'),r);renderChips();renderProg();
 }
 function drawTl(svg,r){
@@ -596,7 +677,7 @@ function finishQuiz(){
  $('qMsg').textContent='';
  $('nRes').innerHTML=`<div class="result"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
   <p>Za pierwszym razem: <b>${q.first} z ${q.total}</b> · średnio ${avg.toFixed(1).replace('.',',')} s na nutę</p>
-  <p>${st===3?'Super! Teraz spróbuj „na wyrywki” albo dłuższego fragmentu.':avg>=2.5&&acc>=.95?'Bez błędów! Teraz szybciej — cel: poniżej 2,5 s na nutę.':'Powtórz ten fragment — czerwone nuty wróciły i już je znasz.'}</p></div>`;
+  <p>${st===3?'Super! Teraz spróbuj „na wyrywki” albo dłuższego fragmentu.':avg>=2.5&&acc>=.95?'Bez błędów! Teraz szybciej — cel: poniżej 2,5 s na nutę.':'Powtórz ten fragment — czerwone nuty wróciły i już je znasz.'}</p><button type="button" class="link fb-link" data-topic="${$('nVoice').checked?'Mikrofon i głos':''}">Coś się nie zgadza? Daj znać ›</button></div>`;
  renderChips();renderProg();
 }
 
@@ -741,6 +822,82 @@ $('rec').addEventListener('play',()=>{$('rec').playbackRate=+(document.querySele
 let rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!busy&&Math.abs($('score').clientWidth-lastW)>30)render()},150)});
 ro.observe($('score'));
 function setHint(){$('kbHint').textContent=S.naming==='sol'?'Na klawiaturze: cyfry 1–7 = do re mi fa sol la si.':'Na klawiaturze: litery c d e f g a h.'}
+
+// ---------- feedback ----------
+const FB_TO='mocek.w@gmail.com',APP_VER='2026-11-28';
+const fbSel={ocena:[],kto:[],temat:[]};
+const HINTS={'Błąd w nutach':'Który utwór, takt i nuta? Np. „utwór 2, takt 12, trzecia nuta powinna być…”',
+ 'Mikrofon i głos':'Co zaśpiewałeś lub powiedziałeś i co pokazała strona? W jakiej przeglądarce?',
+ 'Stukanie i metronom':'Co było nie tak: za szybko, za wolno, stuknięcia źle liczone, metronom za cicho?',
+ 'Dodaj utwór':'Tytuł utworu, numer ćwiczenia w podręczniku albo krótki opis. Zdjęcie nut możesz przesłać mailem.',
+ 'Za trudne':'Co było za trudne? Tempo, długość fragmentu, nazwy, mikrofon?',
+ 'Za łatwe':'Czego brakuje, żeby było ciekawiej? Np. dyktando, nowe utwory, ćwiczenia na czas…',
+ 'Wygląd':'Co przeszkadza albo co byłoby wygodniejsze? Na jakim urządzeniu?',
+ 'Mam pomysł':'Opisz pomysł, nawet w jednym zdaniu.'};
+function fbContext(){
+ const p=P();const modes={listen:'Słuchaj',tap:'Stukaj',name:'Nazywaj',both:'Razem'};
+ const stars=[];Object.entries(PIECES).forEach(([k,pp])=>pp.chunks.forEach(c=>['tap','name','both'].forEach(m=>{const v=store.get(`${k}:${m}:${c[0]}-${c[1]}`,0);if(v)stars.push(`${k==='t1'?'U1':'U2'} t.${c[0]}–${c[1]} ${modes[m]} ${'★'.repeat(v)}`)})));
+ return [`Utwór: ${p.title}`,`Tryb: ${modes[S.mode]}`,`Fragment: takty ${range[0]}–${range[1]}`,`Tempo: ${bpm}`,`Nazwy: ${S.naming==='sol'?'solmizacja':'litery'}`,
+  `Mikrofon: ${mic?'włączony':'wyłączony'}`,`Gwiazdki: ${stars.join('; ')||'brak'}`,`Ekran: ${innerWidth}×${innerHeight}`,`Przeglądarka: ${navigator.userAgent}`,`Wersja strony: ${APP_VER}`].join('\n');
+}
+function fbRefreshCtx(){$('fbCtxPre').textContent=fbContext()}
+function fbSetTopic(t,on){const g=document.querySelector('.pick[data-k=temat]');[...g.children].forEach(b=>{if(b.textContent===t){b.setAttribute('aria-pressed',on?'true':'false')}});fbSync()}
+function fbSync(){
+ document.querySelectorAll('#fbForm .pick').forEach(g=>{fbSel[g.dataset.k]=[...g.children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent)});
+ const t=fbSel.temat.find(x=>HINTS[x]);$('fbMsg').placeholder=t?HINTS[t]:'Co działa dobrze, co przeszkadza, czego brakuje? Pisz śmiało, nawet krótko.';
+ fbSave();
+}
+function fbSave(){store.set('fbDraft',{sel:fbSel,msg:$('fbMsg').value,name:$('fbName').value,mail:$('fbMail').value})}
+function fbLoad(){const d=store.get('fbDraft',null);if(!d)return;$('fbMsg').value=d.msg||'';$('fbName').value=d.name||'';$('fbMail').value=d.mail||'';
+ document.querySelectorAll('#fbForm .pick').forEach(g=>[...g.children].forEach(b=>{if((d.sel&&d.sel[g.dataset.k]||[]).includes(b.textContent))b.setAttribute('aria-pressed','true')}));fbSync()}
+document.querySelectorAll('#fbForm .pick').forEach(g=>g.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+ if(!g.dataset.multi)[...g.children].forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed',on?'true':'false');fbSync()}));
+['fbMsg','fbName','fbMail'].forEach(id=>$(id).addEventListener('input',fbSave));
+$('fbForm').addEventListener('toggle',fbRefreshCtx,true);
+$('fbCtx').addEventListener('change',fbRefreshCtx);
+document.addEventListener('click',e=>{const a=e.target.closest('.fb-link');if(!a)return;e.preventDefault();
+ if(a.dataset.topic)fbSetTopic(a.dataset.topic,true);fbRefreshCtx();
+ $('uwagi').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('fbMsg').focus({preventScroll:true}),500)});
+$('copyMail').onclick=async()=>{try{await navigator.clipboard.writeText(FB_TO);$('copyMail').textContent='Skopiowano'}catch(e){$('copyMail').textContent='Zaznacz i skopiuj'}setTimeout(()=>$('copyMail').textContent='Kopiuj',2000)};
+function fbBody(){
+ const L=[];if(fbSel.ocena.length)L.push('Ocena: '+fbSel.ocena.join(', '));if(fbSel.kto.length)L.push('Kto: '+fbSel.kto.join(', '));
+ if(fbSel.temat.length)L.push('Temat: '+fbSel.temat.join(', '));L.push('','Uwaga:',$('fbMsg').value.trim()||'(brak treści)');
+ if($('fbName').value.trim())L.push('','Imię: '+$('fbName').value.trim());if($('fbMail').value.trim())L.push('E-mail do odpowiedzi: '+$('fbMail').value.trim());
+ if($('fbCtx').checked)L.push('','— Informacje o ćwiczeniu —',fbContext());
+ return L.join('\n');
+}
+$('fbForm').addEventListener('submit',async e=>{
+ e.preventDefault();const st=$('fbState');st.className='fbstate';
+ const msg=$('fbMsg').value.trim();
+ if(!msg&&!fbSel.ocena.length&&!fbSel.temat.length){st.className='fbstate err';st.textContent='Wybierz ocenę albo napisz choć kilka słów.';$('fbMsg').focus();return}
+ const mail=$('fbMail').value.trim();
+ if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){st.className='fbstate err';st.textContent='Ten e-mail wygląda na niepełny. Popraw go albo zostaw puste.';$('fbMail').focus();return}
+ if($('fbHoney').value)return;
+ const subject='Kształcenie słuchu – '+(fbSel.temat[0]||fbSel.ocena[0]||'uwaga')+(msg?': '+msg.slice(0,50):'');
+ $('fbSend').disabled=true;$('fbSend').textContent='Wysyłam…';
+ try{
+  const data={_subject:subject,_template:'box',_captcha:'false',Ocena:fbSel.ocena.join(', ')||'–',Kto:fbSel.kto.join(', ')||'–',Temat:fbSel.temat.join(', ')||'–',Uwaga:msg||'–',
+   'Imię':$('fbName').value.trim()||'–','E-mail do odpowiedzi':mail||'–'};
+  if(mail)data._replyto=mail;
+  if($('fbCtx').checked)data['Informacje o ćwiczeniu']=fbContext();
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),12000);
+  const res=await fetch('https://formsubmit.co/ajax/'+FB_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
+  clearTimeout(to);const j=await res.json().catch(()=>({}));
+  if(!res.ok||String(j.success)==='false')throw new Error(j.message||'send');
+  store.set('fbDraft',null);
+  $('fbForm').innerHTML=`<div class="thanks"><b>Dziękuję!</b>Uwaga dotarła. ${mail?'Odpiszę na podany adres.':'Jeśli chcesz odpowiedzi, napisz też na '+FB_TO+'.'}<br><button type="button" class="link fbcta" onclick="location.reload()">Wyślij kolejną uwagę</button></div>`;
+ }catch(err){
+  $('fbSend').disabled=false;$('fbSend').textContent='Wyślij uwagę';
+  const href='mailto:'+FB_TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(fbBody());
+  st.className='fbstate err';
+  st.innerHTML='Nie udało się wysłać automatycznie. <a href="'+href+'">Otwórz e-mail z gotową treścią</a> albo <button type="button" class="link" id="fbCopy">skopiuj treść</button> i wyślij na '+FB_TO+'.';
+  $('fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fbBody());$('fbCopy').textContent='skopiowano'}catch(e){}};
+ }
+});
+fbLoad();fbRefreshCtx();
+
 setHint();setMode('listen');setPiece(S.piece in PIECES?S.piece:'t1');renderProg();
 }
 </script>

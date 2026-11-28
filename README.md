@@ -29,6 +29,12 @@ Utwory:
 - **Odpowiadanie głosem (Nazywaj):** korzysta z rozpoznawania mowy wbudowanego w przeglądarkę (Chrome, Edge, Safari). Chrome przesyła przy tym dźwięk do usługi rozpoznawania Google. W Firefoksie ta opcja jest niedostępna.
 - Mikrofon wymaga strony otwartej przez https, więc GitHub Pages działa. Przy pierwszym użyciu przeglądarka zapyta o zgodę.
 
+### Uwagi od użytkowników
+
+Sekcja „Uwagi” wysyła wiadomości na mocek.w@gmail.com przez darmową usługę [FormSubmit](https://formsubmit.co), bez serwera i bez logowania.
+**Przy pierwszej wysłanej uwadze FormSubmit przyśle na ten adres e-mail aktywacyjny. Trzeba w nim kliknąć „Activate Form”**, inaczej kolejne uwagi nie dotrą.
+Jeśli wysyłka się nie uda, strona proponuje gotowego maila z treścią uwagi.
+
 ## Publikacja na GitHub Pages
 
 ```bash
