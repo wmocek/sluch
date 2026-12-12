@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interwały i trójdźwięki – trening</title>
+<style>
+:root{--bg:#f5f1ea;--card:#fff;--ink:#1f2430;--mut:#6b7280;--acc:#2f6fed;--ok:#1f9d55;--bad:#d64545;--warn:#f0a020;--line:#e6e0d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45}
+#app{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:28px;margin:6px 0}
+h2{font-size:22px;margin:4px 0 8px}
+.small{font-size:15px;color:var(--mut)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.hero{text-align:center}
+.bar{height:10px;background:#e8e2d8;border-radius:6px;overflow:hidden;margin:8px 0}
+.bar>div{height:100%;background:linear-gradient(90deg,#2f6fed,#1f9d55);transition:width .4s}
+.bar.big{height:16px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.step:hover{border-color:var(--acc)}
+.step .nr{width:40px;height:40px;border-radius:50%;background:#eef3ff;color:var(--acc);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.step.done .nr{background:#dff5e8;color:var(--ok)}
+.step .tx{flex:1}
+.step .tt{font-weight:700}
+.step .bar{margin:6px 0 0;height:8px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--acc);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sec{background:#eef3ff;color:var(--acc)}
+.btn.wide{width:100%;margin-top:10px}
+.link{background:none;border:0;font:inherit;color:var(--acc);cursor:pointer;padding:4px}
+.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--mut);gap:8px}
+.topbar span:nth-child(2){font-weight:700;color:var(--ink);text-align:center}
+.prompt{font-size:22px;margin:4px 0 12px}
+.prompt .small{font-size:15px;margin-top:4px}
+.sym{display:inline-block;background:#fff4dc;border:2px solid #f0c060;border-radius:10px;padding:0 10px;font-weight:800;font-family:ui-monospace,Menlo,monospace;font-size:24px}
+.notes{display:inline-block;margin-top:6px;font-weight:800;font-size:24px;color:var(--acc)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opts.grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.opt{font:inherit;font-size:19px;padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.opt:hover{border-color:var(--acc)}
+.opt.good{background:#dff5e8;border-color:var(--ok)}
+.opt.bad{background:#fde3e3;border-color:var(--bad)}
+.fb{margin-top:14px;padding:0;border-radius:12px;font-size:17px}
+.fb.ok{background:#e7f7ee;padding:12px;border-left:6px solid var(--ok)}
+.fb.no{background:#fdeaea;padding:12px;border-left:6px solid var(--bad)}
+.actions{text-align:right;margin-top:12px}
+.kb{position:relative;display:flex;height:150px;margin:12px auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.key{cursor:pointer}
+.key.white{flex:1;background:#fff;border:1px solid #444;border-radius:0 0 7px 7px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+.key.black{position:absolute;top:0;height:60%;background:#222;border-radius:0 0 5px 5px;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.key .lbl{font-size:13px;color:#777}
+.key .num{position:absolute;left:0;right:0;text-align:center;font-size:13px;font-weight:800;color:var(--acc)}
+.key.white .num{top:64%}
+.key.black .num{bottom:4px;color:#fff}
+.key.white.start{background:#cfe0ff}.key.black.start{background:#2f6fed}
+.key.white.good{background:#bfeccf}.key.black.good{background:#1f9d55}
+.key.white.bad{background:#f8c8c8}.key.black.bad{background:#d64545}
+.key.white.sel{background:#ffe2a8}.key.black.sel{background:#e09010}
+table.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{font-size:13px;color:var(--mut);text-transform:uppercase}
+.tbl td.c{text-align:center}
+.tbl .play{border:0;background:#eef3ff;color:var(--acc);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:15px}
+.tbl tr.trap td{background:#fff7e6}
+.tips li{margin:6px 0}
+.big-score{font-size:56px;font-weight:900;text-align:center;margin:8px 0}
+.center{text-align:center}
+footer{text-align:center;margin-top:24px}
+@media(max-width:520px){body{font-size:17px}.prompt{font-size:20px}.kb{height:120px}.key .lbl{font-size:11px}.tbl{font-size:14px}.tbl th,.tbl td{padding:6px 3px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ===== DANE =====
+const IV=[
+ {n:'pryma czysta',acc:'prymę czystą',sym:'1',st:1,pt:0},
+ {n:'sekunda mała',acc:'sekundę małą',sym:'2>',st:2,pt:1},
+ {n:'sekunda wielka',acc:'sekundę wielką',sym:'2',st:2,pt:2},
+ {n:'tercja mała',acc:'tercję małą',sym:'3>',st:3,pt:3},
+ {n:'tercja wielka',acc:'tercję wielką',sym:'3',st:3,pt:4},
+ {n:'kwarta czysta',acc:'kwartę czystą',sym:'4',st:4,pt:5},
+ {n:'tryton',acc:'tryton',sym:'4< / 5>',st:'4 lub 5',pt:6},
+ {n:'kwinta czysta',acc:'kwintę czystą',sym:'5',st:5,pt:7},
+ {n:'seksta mała',acc:'sekstę małą',sym:'6>',st:6,pt:8},
+ {n:'seksta wielka',acc:'sekstę wielką',sym:'6',st:6,pt:9},
+ {n:'septyma mała',acc:'septymę małą',sym:'7',st:7,pt:10},
+ {n:'septyma wielka',acc:'septymę wielką',sym:'7<',st:7,pt:11},
+ {n:'oktawa czysta',acc:'oktawę czystą',sym:'8',st:8,pt:12}];
+const TR=[
+ {n:'durowy',sym:'+',f:'3 + 3>',p:[4,3],d:'tercja wielka + tercja mała',ex:'c – e – g'},
+ {n:'molowy',sym:'o',f:'3> + 3',p:[3,4],d:'tercja mała + tercja wielka',ex:'c – es – g'},
+ {n:'zwiększony',sym:'<',f:'3 + 3',p:[4,4],d:'tercja wielka + tercja wielka',ex:'c – e – gis'},
+ {n:'zmniejszony',sym:'>',f:'3> + 3>',p:[3,3],d:'tercja mała + tercja mała',ex:'c – es – ges'}];
+const STEPS=[
+ {id:'learn',title:'Poznaj materiał',desc:'Tabela, sztuczki, posłuchaj',type:'learn'},
+ {id:'liczby',title:'Półtony i stopnie',desc:'Ile półtonów? Ile stopni?',items:'iv',modes:['pt','name','st']},
+ {id:'znaki',title:'Zapis interwałów',desc:'2>, 3, 7< …',items:'iv',modes:['symName','nameSym']},
+ {id:'klaw',title:'Interwały na klawiaturze',desc:'Zbuduj i rozpoznaj',items:'iv',modes:['build','see']},
+ {id:'tbud',title:'Trójdźwięki – budowa',desc:'+  o  <  >',items:'tr',modes:['tf2n','tn2f','tsym','tpt']},
+ {id:'tklaw',title:'Trójdźwięki na klawiaturze',desc:'Zbuduj i rozpoznaj',items:'tr',modes:['tkeys','tsee']},
+ {id:'ear',title:'Bonus: na słuch',desc:'Posłuchaj i rozpoznaj',type:'ear'},
+ {id:'exam',title:'Wielki sprawdzian',desc:'20 pytań – cel: 20/20',type:'exam'},
+ {id:'rev',title:'Powtórka (jutro)',desc:'Najpierw to, co sprawiało kłopot',type:'rev'}];
+const MSTEPS=['liczby','znaki','klaw','tbud','tklaw'];
+const LET=['c','d','e','f','g','a','h'];
+const WHITE_PC=[0,2,4,5,7,9,11];
+const BLACK=new Set([1,3,6,8,10]);
+
+// ===== ZAPIS POSTĘPÓW =====
+const STORE='interwaly-trojdzwieki-v1';
+let S={m:{},w:{},sound:true,exam:null,last:null};
+try{const r=JSON.parse(localStorage.getItem(STORE));if(r)S=Object.assign(S,r)}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+const today=()=>new Date().toLocaleDateString('pl-PL');
+const key=(sid,i)=>sid+':'+i;
+const lvl=k=>S.m[k]||0;
+function record(k,ok){if(ok)S.m[k]=Math.min(3,lvl(k)+1);else{S.m[k]=Math.max(0,lvl(k)-2);S.w[k]=(S.w[k]||0)+1}S.last=today();save()}
+
+// ===== POMOCNICZE =====
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function plPt(n){if(n===1)return'półton';const d=n%10,t=n%100;if(d>=2&&d<=4&&!(t>=12&&t<=14))return'półtony';return'półtonów'}
+function plSt(n){if(n===1)return'stopień';if(n>=2&&n<=4)return'stopnie';return'stopni'}
+const stepOf=id=>STEPS.find(s=>s.id===id);
+const itemsOf=st=>st.items==='iv'?IV:TR;
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function near(i,len,n){const c=[];for(let j=0;j<len;j++)if(j!==i)c.push({j,s:Math.abs(j-i)+Math.random()*2.5});c.sort((a,b)=>a.s-b.s);return c.slice(0,n).map(x=>x.j)}
+const PRAISE=['Świetnie!','Brawo!','Dokładnie tak!','Super!','Mistrzowsko!','Tak jest!','Ekstra!'];
+const praise=()=>PRAISE[rnd(PRAISE.length)];
+
+// nazwy dźwięków po polsku
+function noteName(l,acc){const L=LET[l];
+ if(acc===0)return L;if(acc===1)return L+'is';if(acc===2)return L+'isis';
+ if(acc===-1){if(L==='e')return'es';if(L==='a')return'as';if(L==='h')return'b';return L+'es'}
+ if(acc===-2){if(L==='e')return'eses';if(L==='a')return'asas';if(L==='h')return'heses';return L+'eses'}
+ return L+'?'}
+function spellUp(s,a,deg,semi){const tl=s+deg-1,l=tl%7,oct=Math.floor(tl/7);const nat=(Math.floor(a/12)+oct)*12+WHITE_PC[l];return noteName(l,a+semi-nat)}
+function ivNotes(s,a,i,both){const v=IV[i];
+ if(i===6)return both?`${LET[s]} – ${spellUp(s,a,4,6)} (4&lt;) albo ${LET[s]} – ${spellUp(s,a,5,6)} (5&gt;)`:`${LET[s]} – ${spellUp(s,a,4,6)}`;
+ return `${LET[s]} – ${spellUp(s,a,v.st,v.pt)}`}
+function trNotes(r,a,t){const p=TR[t].p;return `${LET[r]} – ${spellUp(r,a,3,p[0])} – ${spellUp(r,a,5,p[0]+p[1])}`}
+function ivExplain(i){const v=IV[i];const st=i===6?'4 lub 5 stopni':`${v.st} ${plSt(v.st)}`;
+ return `${cap(v.n)}: zapis <b>${esc(v.sym)}</b>, ${st}, <b>${v.pt} ${plPt(v.pt)}</b>.`+(i===10||i===11?' ⚠️ Pułapka: septyma mała = 7, septyma wielka = 7&lt;.':'')}
+function trExplain(t){const x=TR[t];return `Trójdźwięk ${x.n} (<b>${esc(x.sym)}</b>) = <b>${esc(x.f)}</b>, czyli ${x.d} (${x.p[0]} + ${x.p[1]} ${plPt(x.p[1])}).`}
+const stepsFromC=n=>['c','d','e','f','g','a','h','c'].slice(0,n).join(' – ');
+
+// ===== DŹWIĘK =====
+let AC=null;
+function ctx(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(i,when=0,dur=1.4){if(!S.sound)return;try{const c=ctx(),t=c.currentTime+when+0.02,f=261.63*Math.pow(2,i/12);
+ const g=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),g2=c.createGain();
+ o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.25;
+ o.connect(g);o2.connect(g2);g2.connect(g);g.connect(c.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}catch(e){}}
+function playInterval(n){tone(n[0],0);tone(n[1],.6);tone(n[0],1.3,1.8);tone(n[1],1.3,1.8)}
+function playChord(ns){ns.forEach((n,j)=>tone(n,j*.45));ns.forEach(n=>tone(n,ns.length*.45+.2,2))}
+
+// ===== KLAWIATURA =====
+function makeKB(onKey){
+ const kb=el('div','kb'),keys=[],blacks=[],W=100/14;let w=0;
+ for(let i=0;i<24;i++){const pc=i%12;const k=el('div');
+  if(BLACK.has(pc)){k.className='key black';k.style.left=(w*W-.3*W)+'%';k.style.width=(.6*W)+'%';blacks.push(k)}
+  else{k.className='key white';k.innerHTML='<span class="lbl">'+LET[WHITE_PC.indexOf(pc)]+'</span>';kb.appendChild(k);w++}
+  k.insertAdjacentHTML('beforeend','<span class="num"></span>');
+  k.addEventListener('click',()=>onKey&&onKey(i));keys[i]=k}
+ blacks.forEach(b=>kb.appendChild(b));
+ return{el:kb,keys,
+  mark(i,c){keys[i]&&keys[i].classList.add(c)},unmark(i,c){keys[i]&&keys[i].classList.remove(c)},
+  num(i,t){keys[i]&&(keys[i].querySelector('.num').textContent=t)},
+  clear(){keys.forEach(k=>{k.classList.remove('start','good','bad','sel');k.querySelector('.num').textContent=''})}}}
+function count(kb,from,n){for(let s=1;s<=n;s++)kb.num(from+s,s)}
+
+// ===== GENERATORY PYTAŃ =====
+const nameOpts=i=>shuffle([i,...near(i,13,3)]).map(j=>({label:IV[j].n,ok:j===i}));
+const trOpts=(t,f)=>shuffle([0,1,2,3]).map(j=>({label:f(TR[j]),ok:j===t}));
+const GEN={
+ pt:i=>({prompt:`Ile półtonów ma <b>${IV[i].n}</b>?`,options:[...Array(13).keys()].map(n=>({label:String(n),ok:n===IV[i].pt})),optClass:'grid',explain:ivExplain(i)}),
+ name:i=>{const p=IV[i].pt;return{prompt:`Który interwał ma <b>${p} ${plPt(p)}</b>?`,options:nameOpts(i),explain:ivExplain(i)}},
+ st:i=>{if(i===6)return GEN.pt(i);const v=IV[i];return{prompt:`Ile stopni obejmuje <b>${v.n}</b>?`,options:[1,2,3,4,5,6,7,8].map(n=>({label:String(n),ok:n===v.st})),optClass:'grid',
+  explain:ivExplain(i)+` Liczymy razem z pierwszym dźwiękiem, np. od c: <b>${stepsFromC(v.st)}</b>.`}},
+ symName:i=>({prompt:`Co oznacza zapis <span class="sym">${esc(IV[i].sym)}</span> ?`,options:nameOpts(i),explain:ivExplain(i)}),
+ nameSym:i=>({prompt:`Jak zapisujemy <b>${IV[i].acc}</b>?`,options:shuffle([i,...near(i,13,3)]).map(j=>({label:IV[j].sym,ok:j===i})),explain:ivExplain(i)}),
+ build:i=>{const v=IV[i],s=rnd(7),a=WHITE_PC[s],target=a+v.pt,nm=ivNotes(s,a,i,true);
+  return{prompt:`Zbuduj <b>${v.acc}</b> w górę od dźwięku <b>${LET[s]}</b>.<div class="small">Kliknij drugi dźwięk na klawiaturze (niebieski to start).</div>`,
+   kb:kb=>kb.mark(a,'start'),
+   onKey:(k,kb)=>{if(Q.cur.done){tone(k);return}tone(a);tone(k,.5);tone(a,1.1,1.6);tone(k,1.1,1.6);const ok=k===target;
+    kb.mark(k,ok?'good':'bad');if(!ok)kb.mark(target,'good');count(kb,a,v.pt);judge(ok)},
+   okNote:`<b>${nm}</b> – ${v.pt} ${plPt(v.pt)}.`,
+   explain:ivExplain(i)+` Od ${LET[s]} odliczamy ${v.pt} ${plPt(v.pt)} w górę (każdy klawisz po kolei, też czarne!) → <b>${nm}</b>.`}},
+ see:i=>{const v=IV[i],s=rnd(7),a=WHITE_PC[s],t=a+v.pt;let kbr;
+  return{prompt:`Jaki to interwał?<br><span class="notes">${ivNotes(s,a,i,false)}</span>`,
+   kb:kb=>{kbr=kb;kb.mark(a,'sel');kb.mark(t,'sel')},onKey:k=>tone(k),play:()=>playInterval([a,t]),
+   options:nameOpts(i),after:()=>count(kbr,a,v.pt),explain:ivExplain(i)+' Policz klawisze na klawiaturze – numerki pokazują półtony.'}},
+ tf2n:t=>({prompt:`Trójdźwięk zbudowany tak: <span class="sym">${esc(TR[t].f)}</span><br>to trójdźwięk…`,options:trOpts(t,x=>x.n),explain:trExplain(t)}),
+ tn2f:t=>({prompt:`Z jakich tercji składa się trójdźwięk <b>${TR[t].n}</b>?<div class="small">Pierwsza tercja jest tercją dolną.</div>`,options:trOpts(t,x=>x.f),explain:trExplain(t)}),
+ tsym:t=>Math.random()<.5
+  ?{prompt:`Jakim znakiem oznaczamy trójdźwięk <b>${TR[t].n}</b>?`,options:trOpts(t,x=>x.sym),optClass:'grid',explain:trExplain(t)+' Podpowiedź: &lt; = większy (zwiększony), &gt; = mniejszy (zmniejszony).'}
+  :{prompt:`Co oznacza znak <span class="sym">${esc(TR[t].sym)}</span> przy trójdźwięku?`,options:trOpts(t,x=>x.n),explain:trExplain(t)},
+ tpt:t=>({prompt:`Trójdźwięk <b>${TR[t].n}</b>: ile półtonów ma tercja dolna + tercja górna?`,options:trOpts(t,x=>x.p[0]+' + '+x.p[1]),explain:trExplain(t)+' Tercja wielka = 4 półtony, tercja mała = 3 półtony.'}),
+ tkeys:t=>{const x=TR[t],r=rnd(7),a=WHITE_PC[r],need=[a+x.p[0],a+x.p[0]+x.p[1]],sel=new Set();let chk,nm=trNotes(r,a,t);
+  return{prompt:`Zbuduj trójdźwięk <b>${x.n}</b> (${esc(x.sym)}) od dźwięku <b>${LET[r]}</b>.<div class="small">Kliknij 2 dźwięki nad ${LET[r]}, potem „Sprawdź”. Kliknięcie jeszcze raz odznacza.</div>`,
+   kb:kb=>kb.mark(a,'start'),
+   onKey:(k,kb)=>{tone(k);if(Q.cur.done||k===a)return;if(sel.has(k)){sel.delete(k);kb.unmark(k,'sel')}else{if(sel.size>=2)return;sel.add(k);kb.mark(k,'sel')}chk.disabled=sel.size!==2},
+   extra:area=>{chk=el('button','btn wide','Sprawdź');chk.disabled=true;area.appendChild(chk);
+    chk.onclick=()=>{if(Q.cur.done)return;const kb=Q.cur.g.kbObj;const ok=need.every(n=>sel.has(n));
+     sel.forEach(k=>{kb.unmark(k,'sel');kb.mark(k,need.includes(k)?'good':'bad')});need.forEach(n=>kb.mark(n,'good'));
+     count(kb,a,x.p[0]);for(let s=1;s<=x.p[1];s++)kb.num(need[0]+s,s);
+     playChord([a,...need]);chk.disabled=true;judge(ok)}},
+   okNote:`<b>${nm}</b>`,explain:trExplain(t)+` Od ${LET[r]}: <b>${nm}</b>. Numerki pokazują półtony każdej tercji.`}},
+ tsee:t=>{const x=TR[t],r=rnd(7),a=WHITE_PC[r],ns=[a,a+x.p[0],a+x.p[0]+x.p[1]];let kbr;
+  return{prompt:`Jaki to trójdźwięk?<br><span class="notes">${trNotes(r,a,t)}</span>`,kb:kb=>{kbr=kb;ns.forEach(n=>kb.mark(n,'sel'))},onKey:k=>tone(k),
+   play:()=>playChord(ns),options:trOpts(t,x=>x.n),after:()=>{count(kbr,ns[0],x.p[0]);for(let s=1;s<=x.p[1];s++)kbr.num(ns[1]+s,s)},
+   explain:trExplain(t)+' Policz półtony dolnej i górnej tercji.'}},
+ earT:t=>{const x=TR[t],r=rnd(12),ns=[r,r+x.p[0],r+x.p[0]+x.p[1]];
+  return{prompt:'🎧 Posłuchaj. Jaki to trójdźwięk?',play:()=>playChord(ns),options:trOpts(t,x=>x.n),
+   explain:trExplain(t)+' Dur brzmi jasno i wesoło, moll smutniej, zwiększony jak niedokończona zagadka, zmniejszony napięty i „straszny”.'}},
+ earI:i=>{const r=rnd(12);return{prompt:'🎧 Posłuchaj. Jaki to interwał?',play:()=>playInterval([r,r+IV[i].pt]),options:nameOpts(i),explain:ivExplain(i)}}
+};
+
+// ===== SESJA =====
+let Q={};
+function weighted(c,wf,avoid){let tot=0;const ws=c.map(x=>{let w=wf(x);if(avoid&&x.k===avoid)w*=.05;tot+=w;return w});let r=Math.random()*tot;for(let j=0;j<c.length;j++){r-=ws[j];if(r<=0)return c[j]}return c[c.length-1]}
+function startTrain(sid){const st=stepOf(sid);const cands=itemsOf(st).map((_,i)=>({sid,item:i,k:key(sid,i)}));
+ const n=st.items==='tr'?10:14;const plan=[];let last=null;
+ for(let j=0;j<n;j++){const c=weighted(cands,x=>Math.pow(3-lvl(x.k),2)+.4,last);last=c.k;plan.push({...c,mode:st.modes[rnd(st.modes.length)]})}
+ run('train',plan,st.title)}
+function startExam(){const plan=[];for(let j=0;j<20;j++){const sid=MSTEPS[j%5],st=stepOf(sid),item=rnd(itemsOf(st).length);plan.push({sid,item,k:key(sid,item),mode:st.modes[rnd(st.modes.length)]})}run('exam',shuffle(plan),'Wielki sprawdzian')}
+function startRev(){const c=[];MSTEPS.forEach(sid=>itemsOf(stepOf(sid)).forEach((_,i)=>c.push({sid,item:i,k:key(sid,i)})));
+ const plan=[];let last=null;for(let j=0;j<15;j++){const x=weighted(c,y=>1+2*Math.min(S.w[y.k]||0,4)+1.5*(3-lvl(y.k)),last);last=x.k;const st=stepOf(x.sid);plan.push({...x,mode:st.modes[rnd(st.modes.length)]})}
+ run('rev',plan,'Powtórka')}
+function startEar(){const plan=[];for(let j=0;j<10;j++){Math.random()<.6?plan.push({mode:'earT',item:rnd(4),k:null}):plan.push({mode:'earI',item:rnd(13),k:null})}run('ear',plan,'Na słuch')}
+function run(kind,plan,title){Q={kind,plan,title,i:0,right:0,answered:0,wrongFirst:0};renderQ()}
+
+function renderQ(){clearTimeout(Q.t);
+ if(Q.i>=Q.plan.length)return renderEnd();
+ const p=Q.plan[Q.i],g=GEN[p.mode](p.item);Q.cur={p,g,done:false};
+ app.innerHTML=`<div class="topbar"><button class="link" id="quit">← Menu</button><span>${Q.title}</span><span>${Q.i+1}/${Q.plan.length}</span></div>
+ <div class="bar"><div style="width:${100*Q.i/Q.plan.length}%"></div></div>
+ <div class="card"><div class="prompt">${g.prompt}</div><div id="area"></div><div id="fb" class="fb"></div>
+ <div class="actions"><button id="next" class="btn hidden">Dalej →</button></div></div>`;
+ $('#quit').onclick=home;
+ const area=$('#area');
+ if(g.play){const b=el('button','btn sec','🔊 Posłuchaj');b.onclick=g.play;area.appendChild(b);if(Q.kind==='ear')setTimeout(g.play,350)}
+ if(g.kb){const kb=makeKB(i=>g.onKey&&g.onKey(i,kb));g.kbObj=kb;area.appendChild(kb.el);g.kb(kb)}
+ if(g.options){const box=el('div','opts '+(g.optClass||''));
+  g.options.forEach(o=>{const b=el('button','opt');b.textContent=o.label;b.onclick=()=>{if(Q.cur.done)return;b.classList.add(o.ok?'good':'bad');
+   if(!o.ok)box.children[g.options.findIndex(x=>x.ok)].classList.add('good');judge(o.ok)};box.appendChild(b)});area.appendChild(box)}
+ if(g.extra)g.extra(area);
+ $('#next').onclick=()=>{clearTimeout(Q.t);Q.i++;renderQ()}}
+
+function judge(ok){const{p,g}=Q.cur;Q.cur.done=true;Q.answered++;if(ok)Q.right++;else Q.wrongFirst++;
+ if(p.k)record(p.k,ok);
+ if(g.after)g.after();
+ const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
+ fb.innerHTML=ok?`<b>${praise()}</b> ${g.okNote||''}`:`<b>Jeszcze nie.</b> ${g.explain}`;
+ if(!ok&&(Q.kind==='train'||Q.kind==='rev')){const st=stepOf(p.sid);Q.plan.splice(Math.min(Q.i+3,Q.plan.length),0,{...p,mode:st.modes[rnd(st.modes.length)]});
+  fb.innerHTML+='<div class="small">To samo wróci za chwilę – wtedy już będzie dobrze 🙂</div>'}
+ $('#next').classList.remove('hidden');
+ if(ok&&Q.kind!=='ear')Q.t=setTimeout(()=>{Q.i++;renderQ()},g.okNote?1900:1100)}
+
+function renderEnd(){const pct=Math.round(100*Q.right/Math.max(1,Q.answered));let msg='',again;
+ if(Q.kind==='exam'){if(!S.exam||Q.right>S.exam.best)S.exam={best:Q.right,date:today()};save();
+  msg=Q.right===20?'🏆 Perfekcyjnie! Materiał opanowany bezbłędnie!':Q.right>=18?'Bardzo blisko! Zrób powtórkę błędów i spróbuj jeszcze raz.':'Wróć do kroków z niepełnym paskiem, a potem jeszcze raz sprawdzian.';
+  again=startExam}
+ else if(Q.kind==='ear'){msg=pct>=80?'Świetne ucho! 👂':'Ucho się uczy – posłuchaj jeszcze raz.';again=startEar}
+ else if(Q.kind==='rev'){msg=Q.wrongFirst===0?'Powtórka bez jednego błędu! Teraz Wielki sprawdzian.':'Dobra robota – zrób jeszcze jedną rundę, aż będzie bez błędów.';again=startRev}
+ else{const st=STEPS.find(s=>s.title===Q.title);const pr=Math.round(stepProgress(st)*100);
+  msg=pr>=100?'⭐ Ten krok opanowany! Przejdź do następnego.':`Ten krok: ${pr}% opanowania. Jeszcze jedna runda?`;again=()=>startTrain(st.id)}
+ app.innerHTML=`<div class="card center"><h2>${Q.title} – koniec!</h2>
+  <div class="big-score">${Q.kind==='exam'?Q.right+'/20':Q.right+'/'+Q.answered}</div>
+  <p>${msg}</p>${Q.kind==='exam'?'':`<p class="small">Pierwsze podejścia bez błędu: ${Q.answered-Q.wrongFirst} z ${Q.answered}</p>`}
+  <button class="btn wide" id="again">Jeszcze raz</button><button class="btn sec wide" id="menu">Menu</button></div>`;
+ $('#again').onclick=again;$('#menu').onclick=home}
+
+// ===== EKRANY =====
+function stepProgress(st){const n=itemsOf(st).length;let s=0;for(let i=0;i<n;i++)s+=lvl(key(st.id,i));return s/(n*3)}
+function overall(){let s=0,n=0;MSTEPS.forEach(id=>{const st=stepOf(id),c=itemsOf(st).length;n+=c*3;for(let i=0;i<c;i++)s+=lvl(key(id,i))});return s/n}
+function home(){clearTimeout(Q.t);const ov=Math.round(overall()*100);
+ app.innerHTML=`<div class="card hero"><h1>🎵 Interwały i trójdźwięki</h1>
+  <div>Opanowane: <b>${ov}%</b></div><div class="bar big"><div style="width:${ov}%"></div></div>
+  <div class="small">Dziś: kroki 1–6, aż każdy pasek będzie pełny ⭐, potem Wielki sprawdzian.<br>Jutro: Powtórka, a potem jeszcze raz Wielki sprawdzian.</div>
+  ${S.exam?`<div class="small" style="margin-top:6px">Najlepszy sprawdzian: <b>${S.exam.best}/20</b> (${S.exam.date})</div>`:''}</div>
+  <div class="steps" id="steps"></div>
+  <footer><button class="link" id="snd">${S.sound?'🔊 Dźwięk włączony':'🔇 Dźwięk wyłączony'}</button> · <button class="link" id="reset">Wyzeruj postępy</button></footer>`;
+ const box=$('#steps');
+ STEPS.forEach((st,j)=>{const m=!!st.modes;const pr=m?stepProgress(st):0;const d=el('div','step'+(m&&pr>=1?' done':''));
+  d.innerHTML=`<div class="nr">${m&&pr>=1?'⭐':j+1}</div><div class="tx"><div class="tt">${st.title}</div><div class="small">${esc(st.desc)}</div>
+   ${m?`<div class="bar"><div style="width:${Math.round(pr*100)}%"></div></div>`:''}</div>`;
+  d.onclick=()=>{if(st.type==='learn')learn();else if(st.type==='exam')startExam();else if(st.type==='rev')startRev();else if(st.type==='ear')startEar();else startTrain(st.id)};
+  box.appendChild(d)});
+ $('#snd').onclick=()=>{S.sound=!S.sound;save();home()};
+ $('#reset').onclick=()=>{if(confirm('Na pewno wyzerować wszystkie postępy?')){S.m={};S.w={};S.exam=null;save();home()}}}
+
+function learn(){
+ app.innerHTML=`<div class="topbar"><button class="link" id="quit">← Menu</button><span>Poznaj materiał</span><span></span></div>
+ <div class="card"><h2>Interwały</h2><div class="small">Interwał = odległość między dwoma dźwiękami. Kliknij ▶ – zobaczysz go na klawiaturze (od c) i usłyszysz. Numerki = półtony.</div>
+ <div id="lkb"></div>
+ <table class="tbl"><tr><th>Nr</th><th>Nazwa</th><th class="c">Zapis</th><th class="c">Stopnie</th><th class="c">Półtony</th><th></th></tr>
+ ${IV.map((v,i)=>`<tr class="${i===10||i===11?'trap':''}"><td>${i+1}.</td><td>${v.n}</td><td class="c"><b>${esc(v.sym)}</b></td><td class="c">${v.st}</td><td class="c"><b>${v.pt}</b></td><td><button class="play" data-i="${i}">▶</button></td></tr>`).join('')}
+ </table></div>
+ <div class="card tips"><h2>💡 Sztuczki</h2><ul>
+ <li><b>Półton</b> = sąsiedni klawisz (biały albo czarny). Uwaga: e–f i h–c to też półtony – tam nie ma czarnego klawisza!</li>
+ <li><b>Stopnie</b> liczymy razem z pierwszym dźwiękiem: c – d – e = 3 stopnie = tercja.</li>
+ <li><b>Czyste</b> są tylko: pryma (0), kwarta (5), kwinta (7), oktawa (12).</li>
+ <li><b>Mała</b> = o 1 półton mniej niż <b>wielka</b>: sekunda 1/2, tercja 3/4, seksta 8/9, septyma 10/11.</li>
+ <li>Znak <b>&gt;</b> przy cyfrze = mała (2&gt;, 3&gt;, 6&gt;). Sama cyfra = wielka (2, 3, 6) albo czysta (1, 4, 5, 8).</li>
+ <li>⚠️ <b>Pułapka – septyma jest inaczej!</b> Septyma mała = <b>7</b>, septyma wielka = <b>7&lt;</b>.</li>
+ <li><b>Tryton</b> = 6 półtonów = dokładnie pół oktawy. Zapis 4&lt; albo 5&gt;.</li>
+ <li>Kwarta + kwinta = oktawa (5 + 7 = 12).</li></ul></div>
+ <div class="card"><h2>Trójdźwięki</h2><div class="small">Trójdźwięk = dwie tercje jedna na drugiej. <b>Pierwsza tercja jest tercją dolną.</b></div>
+ <table class="tbl"><tr><th>Nazwa</th><th class="c">Znak</th><th class="c">Budowa</th><th class="c">Półtony</th><th>Od c</th><th></th></tr>
+ ${TR.map((x,t)=>`<tr><td>${x.n}</td><td class="c"><b>${esc(x.sym)}</b></td><td class="c"><b>${esc(x.f)}</b></td><td class="c">${x.p[0]} + ${x.p[1]}</td><td>${x.ex}</td><td><button class="play" data-t="${t}">▶</button></td></tr>`).join('')}
+ </table>
+ <ul class="tips"><li><b>Dur (+)</b>: na dole wielka, na górze mała – brzmi wesoło.</li>
+ <li><b>Moll (o)</b>: na dole mała, na górze wielka – brzmi smutno. (Odwrotność duru!)</li>
+ <li><b>Zwiększony (&lt;)</b>: dwie wielkie. <b>Zmniejszony (&gt;)</b>: dwie małe.</li>
+ <li>Znak pasuje do nazwy: &lt; jak „większy”, &gt; jak „mniejszy”.</li></ul></div>
+ <button class="btn wide" id="go">Zaczynam ćwiczenia →</button>`;
+ $('#quit').onclick=home;$('#go').onclick=()=>startTrain('liczby');
+ const kb=makeKB(i=>tone(i));$('#lkb').appendChild(kb.el);
+ app.querySelectorAll('.play').forEach(b=>b.onclick=()=>{kb.clear();kb.mark(0,'start');
+  if(b.dataset.i!=null){const v=IV[+b.dataset.i];kb.mark(v.pt,'good');count(kb,0,v.pt);playInterval([0,v.pt])}
+  else{const x=TR[+b.dataset.t],ns=[0,x.p[0],x.p[0]+x.p[1]];ns.slice(1).forEach(n=>kb.mark(n,'good'));count(kb,0,x.p[0]);for(let s=1;s<=x.p[1];s++)kb.num(ns[1]+s,s);playChord(ns)}
+  kb.el.scrollIntoView({behavior:'smooth',block:'center'})})}
+
+home();
+</script>
+</body>
+</html>
